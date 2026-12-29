@@ -7,7 +7,7 @@ const PROFILE = {
 
 const PROJECTS = [
   {
-    title: "SafeVision Enterprise â€” PPE, Fire & Smoke Detection",
+    title: "SafeVision Enterprise — PPE, Fire & Smoke Detection",
     course: "Computer Vision",
     type: "Project",
     description: "ASP.NET Core 10 safety intelligence API running dual YOLOv8 ONNX models for PPE compliance, fire/smoke hazards, video processing, and SQLite audit logging with a live web dashboard.",
@@ -62,7 +62,7 @@ const PROJECTS = [
     live: "https://dermaagents.onrender.com"
   },
   {
-    title: "Support Desk â€” Multi-Agent System",
+    title: "Support Desk — Multi-Agent System",
     course: "Agent-Based Modelling",
     type: "Assignment",
     description: "Three-agent support desk (Triage, Resolver, Reviewer) featuring ReAct, Self-Consistency, Tree of Thought, short-term & episodic RAG memory, reflection loops, and a Three.js replay scene.",

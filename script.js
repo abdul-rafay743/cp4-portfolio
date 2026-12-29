@@ -17,10 +17,20 @@
   const assignmentsEl = document.getElementById("stat-assignments");
 
   const uniqueCourses = new Set(PROJECTS.map((p) => p.course));
-  if (totalEl) totalEl.textContent = String(PROJECTS.length);
-  if (coursesEl) coursesEl.textContent = String(uniqueCourses.size);
-  if (projectsEl) projectsEl.textContent = String(PROJECTS.filter((p) => p.type === "Project").length);
-  if (assignmentsEl) assignmentsEl.textContent = String(PROJECTS.filter((p) => p.type === "Assignment").length);
+  const projectCount = PROJECTS.filter((p) => p.type === "Project").length;
+  const assignmentCount = PROJECTS.filter((p) => p.type === "Assignment").length;
+
+  function setStat(valId, labelId, count, singular, plural) {
+    const valEl = document.getElementById(valId);
+    const labelEl = document.getElementById(labelId);
+    if (valEl) valEl.textContent = String(count);
+    if (labelEl) labelEl.textContent = count === 1 ? singular : plural;
+  }
+
+  setStat("stat-total", "stat-total-label", PROJECTS.length, "Work", "Works");
+  setStat("stat-courses", "stat-courses-label", uniqueCourses.size, "Course", "Courses");
+  setStat("stat-projects", "stat-projects-label", projectCount, "Project", "Projects");
+  setStat("stat-assignments", "stat-assignments-label", assignmentCount, "Assignment", "Assignments");
 
   // Add counts to filter buttons
   if (filterBar) {
@@ -88,9 +98,7 @@
         );
       }
 
-      const noteHtml = !p.repo
-        ? '<p class="card-note">Live deployment linked; source repository link can be added in projects.js.</p>'
-        : "";
+      const noteHtml = "";
 
       return `
         <article class="card">
